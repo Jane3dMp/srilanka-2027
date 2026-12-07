@@ -55,28 +55,6 @@ p{margin:0}
   border-bottom:1px solid var(--rule);
   padding-top:env(safe-area-inset-top);
 }
-.rail ol{
-  display:flex;margin:0;padding:0 var(--gutr) 0 var(--gut);list-style:none;
-  overflow-x:auto;scrollbar-width:none;max-width:900px;margin:0 auto;
-}
-.rail ol::-webkit-scrollbar{display:none}
-.rail li{flex:1 0 auto;min-width:0}
-.rail a{
-  display:block;padding:7px 12px 6px;text-decoration:none;white-space:nowrap;
-  border-right:1px solid var(--rule2);min-width:104px;
-}
-.rail li:last-child a{border-right:0}
-.rail b{display:block;font:500 12px/1.25 var(--mono);color:var(--ink3)}
-.rail span{display:block;font-size:13px;font-weight:500}
-@media (max-width:470px){
-  .rail a{padding:6px 5px 5px;min-width:98px}
-  .rail b{font-size:10.5px;letter-spacing:-.03em}
-  .rail span{font-size:12px;letter-spacing:-.01em}
-}
-.rail li:nth-child(1) a{box-shadow:inset 0 -2px 0 var(--c1)}
-.rail li:nth-child(2) a{box-shadow:inset 0 -2px 0 var(--c2)}
-.rail li:nth-child(3) a{box-shadow:inset 0 -2px 0 var(--c3)}
-.rail li:nth-child(4) a{box-shadow:inset 0 -2px 0 var(--c4)}
 
 /* ---------- header ---------- */
 header.top{border-bottom:2px solid var(--ink);padding:26px 0 0}
@@ -398,8 +376,6 @@ html[data-plan="3w"] [data-plan="2w"]{display:none !important}
 .chip.s5{color:var(--c5)} .chip.s6{color:var(--c6)}
 .dot.s5 .disc{stroke:var(--c5)} .dot.s5 text{fill:var(--c5)} .dot.s5.on .disc{fill:var(--c5)}
 .dot.s6 .disc{stroke:var(--c6)} .dot.s6 text{fill:var(--c6)} .dot.s6.on .disc{fill:var(--c6)}
-.rail li:nth-child(5) a{box-shadow:inset 0 -2px 0 var(--c5)}
-.rail li:nth-child(6) a{box-shadow:inset 0 -2px 0 var(--c6)}
 .planswitch{display:flex;border:1.5px solid var(--ink);width:max-content;margin:0 0 20px}
 .planswitch button{font-family:var(--mono);padding:8px 15px;background:transparent;border:0;
   border-right:1.5px solid var(--ink);cursor:pointer;color:var(--ink2);text-align:left}
@@ -433,14 +409,45 @@ html[data-plan="cmb"] .oldplans{display:none !important}
   .planswitch b{font-size:12.5px}
   .planswitch span{font-size:9.5px;letter-spacing:.02em}
 }
+
+/* ---------- календарная плашка ---------- */
+.cal{display:grid;grid-template-columns:repeat(var(--n),minmax(30px,1fr));position:relative;
+     max-width:1180px;margin:0 auto;padding:0 var(--gutr) 0 var(--gut);overflow-x:auto;scrollbar-width:none}
+.cal::-webkit-scrollbar{display:none}
+.cal a{text-decoration:none;color:inherit}
+.cal-city{grid-row:1;display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+          padding:5px 6px 4px;font-size:12.5px;font-weight:600;line-height:1.2;text-align:center;color:var(--c);
+          background:color-mix(in srgb,var(--c) 13%,var(--bg));border-bottom:2px solid var(--c);
+          box-shadow:inset -1px 0 0 var(--bg);transition:background .15s,color .15s}
+.cal-city.on{background:var(--c);color:var(--bg)}
+.cal-dep{--c:var(--ink3)}
+.cal-day{grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+         padding:4px 0 5px;border-right:1px solid var(--rule2);font:500 13px/1.1 var(--mono);
+         transition:background .15s,opacity .15s}
+.cal-day i{font:400 9.5px/1.25 var(--mono);font-style:normal;color:var(--ink3)}
+.cal-day.we{background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.cal-day.m1{box-shadow:inset 2px 0 0 var(--ink3)}
+.cal-day.in{background:color-mix(in srgb,var(--c,var(--ink3)) 15%,var(--bg))}
+.cal-day.past{opacity:.42}
+.cal-day.on{background:var(--ink);color:var(--bg);opacity:1}
+.cal-day.on i{color:var(--bg)}
+@media (max-width:560px){
+  .cal{grid-template-columns:repeat(var(--n),minmax(29px,1fr))}
+  .cal-city{font-size:11px;padding:4px 3px 3px}
+  .cal-day{font-size:12px}
+  .cal-dep{padding-left:0;padding-right:0}
+  .cal-dep span{font-size:0}
+  .cal-dep span::before{content:"✈";font-size:12px}
+}
+html .day,html .stage,html .pt,html section.blk,html .basegrp{scroll-margin-top:calc(var(--railh,62px) + 10px)}
 </style>
 </head>
 <body>
 
-<nav class="rail" aria-label="Этапы маршрута">
-  <ol data-plan="2w"><li><a href="#s2-1"><b>23–25.02</b><span>Тангалле</span></a></li><li><a href="#s2-2"><b>25–28.02</b><span>Элла</span></a></li><li><a href="#s2-3"><b>28.02–02.03</b><span>Хапутале</span></a></li><li><a href="#s2-4"><b>02–04.03</b><span>Нувара-Элия</span></a></li><li><a href="#s2-5"><b>04–06.03</b><span>Маскелия</span></a></li><li><a href="#s2-6"><b>06–09.03</b><span>Тангалле</span></a></li></ol>
-  <ol data-plan="3w"><li><a href="#s3-1"><b>23–27.02</b><span>Тангалле</span></a></li><li><a href="#s3-2"><b>27.02–02.03</b><span>Элла</span></a></li><li><a href="#s3-3"><b>02–05.03</b><span>Хапутале</span></a></li><li><a href="#s3-4"><b>05–08.03</b><span>Нувара-Элия</span></a></li><li><a href="#s3-5"><b>08–11.03</b><span>Наллатанния</span></a></li><li><a href="#s3-6"><b>11–16.03</b><span>Унаватуна</span></a></li></ol>
-  <ol data-plan="cmb"><li><a href="#s4-1"><b>25–27.01</b><span>Маскелия</span></a></li><li><a href="#s4-2"><b>27–29.01</b><span>Нувара-Элия</span></a></li><li><a href="#s4-3"><b>29–31.01</b><span>Хапутале</span></a></li><li><a href="#s4-4"><b>31.01–03.02</b><span>Элла</span></a></li><li><a href="#s4-5"><b>03–05.02</b><span>Ахангама</span></a></li><li><a href="#s4-6"><b>05–08.02</b><span>Косгода</span></a></li></ol>
+<nav class="rail" aria-label="Календарь поездки">
+  <div class="cal" data-plan="2w" style="--n:15"><a class="cal-city" href="#s2-1" data-s="1" style="--c:var(--c1);grid-column:1/span 2" title="Тангалле · 23.02–25.02 · 2 ночи"><span>Тангалле</span></a><a class="cal-city" href="#s2-2" data-s="2" style="--c:var(--c2);grid-column:3/span 3" title="Элла · 25.02–28.02 · 3 ночи"><span>Элла</span></a><a class="cal-city" href="#s2-3" data-s="3" style="--c:var(--c3);grid-column:6/span 2" title="Хапутале · 28.02–02.03 · 2 ночи"><span>Хапутале</span></a><a class="cal-city" href="#s2-4" data-s="4" style="--c:var(--c4);grid-column:8/span 2" title="Нувара-Элия · 02.03–04.03 · 2 ночи"><span>Нувара-Элия</span></a><a class="cal-city" href="#s2-5" data-s="5" style="--c:var(--c5);grid-column:10/span 2" title="Маскелия · 04.03–06.03 · 2 ночи"><span>Маскелия</span></a><a class="cal-city" href="#s2-6" data-s="6" style="--c:var(--c6);grid-column:12/span 3" title="Тангалле · 06.03–09.03 · 3 ночи"><span>Тангалле</span></a><a class="cal-city cal-dep" href="#d2-14" data-s="dep" style="grid-column:15/span 1" title="вылет из Матталы"><span>вылет</span></a><a class="cal-day" href="#d2-0" data-date="23.02" data-s="1" style="--c:var(--c1);grid-column:1" title="вт 23.02 · ночёвка: Тангалле"><b>23</b><i>фев</i></a><a class="cal-day" href="#d2-1" data-date="24.02" data-s="1" style="--c:var(--c1);grid-column:2" title="ср 24.02 · ночёвка: Тангалле"><b>24</b><i>ср</i></a><a class="cal-day" href="#d2-2" data-date="25.02" data-s="2" style="--c:var(--c2);grid-column:3" title="чт 25.02 · ночёвка: Элла"><b>25</b><i>чт</i></a><a class="cal-day" href="#d2-3" data-date="26.02" data-s="2" style="--c:var(--c2);grid-column:4" title="пт 26.02 · ночёвка: Элла"><b>26</b><i>пт</i></a><a class="cal-day we" href="#d2-4" data-date="27.02" data-s="2" style="--c:var(--c2);grid-column:5" title="сб 27.02 · ночёвка: Элла"><b>27</b><i>сб</i></a><a class="cal-day we" href="#d2-5" data-date="28.02" data-s="3" style="--c:var(--c3);grid-column:6" title="вс 28.02 · ночёвка: Хапутале"><b>28</b><i>вс</i></a><a class="cal-day m1" href="#d2-6" data-date="01.03" data-s="3" style="--c:var(--c3);grid-column:7" title="пн 01.03 · ночёвка: Хапутале"><b>1</b><i>мар</i></a><a class="cal-day" href="#d2-7" data-date="02.03" data-s="4" style="--c:var(--c4);grid-column:8" title="вт 02.03 · ночёвка: Нувара-Элия"><b>2</b><i>вт</i></a><a class="cal-day" href="#d2-8" data-date="03.03" data-s="4" style="--c:var(--c4);grid-column:9" title="ср 03.03 · ночёвка: Нувара-Элия"><b>3</b><i>ср</i></a><a class="cal-day" href="#d2-9" data-date="04.03" data-s="5" style="--c:var(--c5);grid-column:10" title="чт 04.03 · ночёвка: Маскелия"><b>4</b><i>чт</i></a><a class="cal-day" href="#d2-10" data-date="05.03" data-s="5" style="--c:var(--c5);grid-column:11" title="пт 05.03 · ночёвка: Маскелия"><b>5</b><i>пт</i></a><a class="cal-day we" href="#d2-11" data-date="06.03" data-s="6" style="--c:var(--c6);grid-column:12" title="сб 06.03 · ночёвка: Тангалле"><b>6</b><i>сб</i></a><a class="cal-day we" href="#d2-12" data-date="07.03" data-s="6" style="--c:var(--c6);grid-column:13" title="вс 07.03 · ночёвка: Тангалле"><b>7</b><i>вс</i></a><a class="cal-day" href="#d2-13" data-date="08.03" data-s="6" style="--c:var(--c6);grid-column:14" title="пн 08.03 · ночёвка: Тангалле"><b>8</b><i>пн</i></a><a class="cal-day" href="#d2-14" data-date="09.03" data-s="dep" style="grid-column:15" title="вт 09.03 · вылет из Матталы"><b>9</b><i>вт</i></a></div>
+  <div class="cal" data-plan="3w" style="--n:22"><a class="cal-city" href="#s3-1" data-s="1" style="--c:var(--c1);grid-column:1/span 4" title="Тангалле · 23.02–27.02 · 4 ночи"><span>Тангалле</span></a><a class="cal-city" href="#s3-2" data-s="2" style="--c:var(--c2);grid-column:5/span 3" title="Элла · 27.02–02.03 · 3 ночи"><span>Элла</span></a><a class="cal-city" href="#s3-3" data-s="3" style="--c:var(--c3);grid-column:8/span 3" title="Хапутале · 02.03–05.03 · 3 ночи"><span>Хапутале</span></a><a class="cal-city" href="#s3-4" data-s="4" style="--c:var(--c4);grid-column:11/span 3" title="Нувара-Элия · 05.03–08.03 · 3 ночи"><span>Нувара-Элия</span></a><a class="cal-city" href="#s3-5" data-s="5" style="--c:var(--c5);grid-column:14/span 3" title="Наллатанния · 08.03–11.03 · 3 ночи"><span>Наллатанния</span></a><a class="cal-city" href="#s3-6" data-s="6" style="--c:var(--c6);grid-column:17/span 5" title="Унаватуна · 11.03–16.03 · 5 ночей"><span>Унаватуна</span></a><a class="cal-city cal-dep" href="#d3-22" data-s="dep" style="grid-column:22/span 1" title="вылет из Матталы"><span>вылет</span></a><a class="cal-day" href="#d3-0" data-date="23.02" data-s="1" style="--c:var(--c1);grid-column:1" title="вт 23.02 · ночёвка: Тангалле"><b>23</b><i>фев</i></a><a class="cal-day" href="#d3-1" data-date="24.02" data-s="1" style="--c:var(--c1);grid-column:2" title="ср 24.02 · ночёвка: Тангалле"><b>24</b><i>ср</i></a><a class="cal-day" href="#d3-2" data-date="25.02" data-s="1" style="--c:var(--c1);grid-column:3" title="чт 25.02 · ночёвка: Тангалле"><b>25</b><i>чт</i></a><a class="cal-day" href="#d3-3" data-date="26.02" data-s="1" style="--c:var(--c1);grid-column:4" title="пт 26.02 · ночёвка: Тангалле"><b>26</b><i>пт</i></a><a class="cal-day we" href="#d3-4" data-date="27.02" data-s="2" style="--c:var(--c2);grid-column:5" title="сб 27.02 · ночёвка: Элла"><b>27</b><i>сб</i></a><a class="cal-day we" href="#d3-5" data-date="28.02" data-s="2" style="--c:var(--c2);grid-column:6" title="вс 28.02 · ночёвка: Элла"><b>28</b><i>вс</i></a><a class="cal-day m1" href="#d3-6" data-date="01.03" data-s="2" style="--c:var(--c2);grid-column:7" title="пн 01.03 · ночёвка: Элла"><b>1</b><i>мар</i></a><a class="cal-day" href="#d3-7" data-date="02.03" data-s="3" style="--c:var(--c3);grid-column:8" title="вт 02.03 · ночёвка: Хапутале"><b>2</b><i>вт</i></a><a class="cal-day" href="#d3-8" data-date="03.03" data-s="3" style="--c:var(--c3);grid-column:9" title="ср 03.03 · ночёвка: Хапутале"><b>3</b><i>ср</i></a><a class="cal-day" href="#d3-9" data-date="04.03" data-s="3" style="--c:var(--c3);grid-column:10" title="чт 04.03 · ночёвка: Хапутале"><b>4</b><i>чт</i></a><a class="cal-day" href="#d3-10" data-date="05.03" data-s="4" style="--c:var(--c4);grid-column:11" title="пт 05.03 · ночёвка: Нувара-Элия"><b>5</b><i>пт</i></a><a class="cal-day we" href="#d3-11" data-date="06.03" data-s="4" style="--c:var(--c4);grid-column:12" title="сб 06.03 · ночёвка: Нувара-Элия"><b>6</b><i>сб</i></a><a class="cal-day we" href="#d3-12" data-date="07.03" data-s="4" style="--c:var(--c4);grid-column:13" title="вс 07.03 · ночёвка: Нувара-Элия"><b>7</b><i>вс</i></a><a class="cal-day" href="#d3-14" data-date="08.03" data-s="5" style="--c:var(--c5);grid-column:14" title="пн 08.03 · ночёвка: Наллатанния"><b>8</b><i>пн</i></a><a class="cal-day" href="#d3-15" data-date="09.03" data-s="5" style="--c:var(--c5);grid-column:15" title="вт 09.03 · ночёвка: Наллатанния"><b>9</b><i>вт</i></a><a class="cal-day" href="#d3-16" data-date="10.03" data-s="5" style="--c:var(--c5);grid-column:16" title="ср 10.03 · ночёвка: Наллатанния"><b>10</b><i>ср</i></a><a class="cal-day" href="#d3-17" data-date="11.03" data-s="6" style="--c:var(--c6);grid-column:17" title="чт 11.03 · ночёвка: Унаватуна"><b>11</b><i>чт</i></a><a class="cal-day" href="#d3-18" data-date="12.03" data-s="6" style="--c:var(--c6);grid-column:18" title="пт 12.03 · ночёвка: Унаватуна"><b>12</b><i>пт</i></a><a class="cal-day we" href="#d3-19" data-date="13.03" data-s="6" style="--c:var(--c6);grid-column:19" title="сб 13.03 · ночёвка: Унаватуна"><b>13</b><i>сб</i></a><a class="cal-day we" href="#d3-20" data-date="14.03" data-s="6" style="--c:var(--c6);grid-column:20" title="вс 14.03 · ночёвка: Унаватуна"><b>14</b><i>вс</i></a><a class="cal-day" href="#d3-21" data-date="15.03" data-s="6" style="--c:var(--c6);grid-column:21" title="пн 15.03 · ночёвка: Унаватуна"><b>15</b><i>пн</i></a><a class="cal-day" href="#d3-22" data-date="16.03" data-s="dep" style="grid-column:22" title="вт 16.03 · вылет из Матталы"><b>16</b><i>вт</i></a></div>
+  <div class="cal" data-plan="cmb" style="--n:15"><a class="cal-city" href="#s4-1" data-s="1" style="--c:var(--c1);grid-column:1/span 2" title="Маскелия · 25.01–27.01 · 2 ночи"><span>Маскелия</span></a><a class="cal-city" href="#s4-2" data-s="2" style="--c:var(--c2);grid-column:3/span 2" title="Нувара-Элия · 27.01–29.01 · 2 ночи"><span>Нувара-Элия</span></a><a class="cal-city" href="#s4-3" data-s="3" style="--c:var(--c3);grid-column:5/span 2" title="Хапутале · 29.01–31.01 · 2 ночи"><span>Хапутале</span></a><a class="cal-city" href="#s4-4" data-s="4" style="--c:var(--c4);grid-column:7/span 3" title="Элла · 31.01–03.02 · 3 ночи"><span>Элла</span></a><a class="cal-city" href="#s4-5" data-s="5" style="--c:var(--c5);grid-column:10/span 2" title="Ахангама · 03.02–05.02 · 2 ночи"><span>Ахангама</span></a><a class="cal-city" href="#s4-6" data-s="6" style="--c:var(--c6);grid-column:12/span 3" title="Косгода · 05.02–08.02 · 3 ночи"><span>Косгода</span></a><a class="cal-city cal-dep" href="#d4-13" data-s="dep" style="grid-column:15/span 1" title="вылет из Коломбо в 02:40"><span>вылет</span></a><a class="cal-day" href="#d4-0" data-date="25.01" data-s="1" style="--c:var(--c1);grid-column:1" title="пн 25.01 · ночёвка: Маскелия"><b>25</b><i>янв</i></a><a class="cal-day" href="#d4-1" data-date="26.01" data-s="1" style="--c:var(--c1);grid-column:2" title="вт 26.01 · ночёвка: Маскелия"><b>26</b><i>вт</i></a><a class="cal-day" href="#d4-2" data-date="27.01" data-s="2" style="--c:var(--c2);grid-column:3" title="ср 27.01 · ночёвка: Нувара-Элия"><b>27</b><i>ср</i></a><a class="cal-day" href="#d4-3" data-date="28.01" data-s="2" style="--c:var(--c2);grid-column:4" title="чт 28.01 · ночёвка: Нувара-Элия"><b>28</b><i>чт</i></a><a class="cal-day" href="#d4-4" data-date="29.01" data-s="3" style="--c:var(--c3);grid-column:5" title="пт 29.01 · ночёвка: Хапутале"><b>29</b><i>пт</i></a><a class="cal-day we" href="#d4-5" data-date="30.01" data-s="3" style="--c:var(--c3);grid-column:6" title="сб 30.01 · ночёвка: Хапутале"><b>30</b><i>сб</i></a><a class="cal-day we" href="#d4-6" data-date="31.01" data-s="4" style="--c:var(--c4);grid-column:7" title="вс 31.01 · ночёвка: Элла"><b>31</b><i>вс</i></a><a class="cal-day m1" href="#d4-7" data-date="01.02" data-s="4" style="--c:var(--c4);grid-column:8" title="пн 01.02 · ночёвка: Элла"><b>1</b><i>фев</i></a><a class="cal-day" href="#d4-8" data-date="02.02" data-s="4" style="--c:var(--c4);grid-column:9" title="вт 02.02 · ночёвка: Элла"><b>2</b><i>вт</i></a><a class="cal-day" href="#d4-9" data-date="03.02" data-s="5" style="--c:var(--c5);grid-column:10" title="ср 03.02 · ночёвка: Ахангама"><b>3</b><i>ср</i></a><a class="cal-day" href="#d4-10" data-date="04.02" data-s="5" style="--c:var(--c5);grid-column:11" title="чт 04.02 · ночёвка: Ахангама"><b>4</b><i>чт</i></a><a class="cal-day" href="#d4-11" data-date="05.02" data-s="6" style="--c:var(--c6);grid-column:12" title="пт 05.02 · ночёвка: Косгода"><b>5</b><i>пт</i></a><a class="cal-day we" href="#d4-12" data-date="06.02" data-s="6" style="--c:var(--c6);grid-column:13" title="сб 06.02 · ночёвка: Косгода"><b>6</b><i>сб</i></a><a class="cal-day we" href="#d4-13" data-date="07.02" data-s="6" style="--c:var(--c6);grid-column:14" title="вс 07.02 · ночёвка: Косгода"><b>7</b><i>вс</i></a><a class="cal-day" href="#d4-13" data-date="08.02" data-s="dep" style="grid-column:15" title="пн 08.02 · вылет из Коломбо в 02:40"><b>8</b><i>пн</i></a></div>
 </nav>
 
 <div class="wrap">
@@ -908,6 +915,53 @@ html[data-plan="cmb"] .oldplans{display:none !important}
   var saved=null; try{saved=localStorage.getItem('slplan');}catch(err){}
   setPlan(['2w','3w','cmb'].indexOf(saved)>=0?saved:'cmb');
   scan();
+})();
+</script>
+<script>
+(function(){
+  var H=document.documentElement,last='',list=[];
+  function rh(){var r=document.querySelector('.rail');return r?r.getBoundingClientRect().height:62;}
+  function cal(){return document.querySelector('.cal[data-plan="'+H.getAttribute('data-plan')+'"]');}
+  function refresh(){list=[].filter.call(document.querySelectorAll(
+    'section.blk, .basegrp, article.day, section.stage, .dayband'),function(el){return el.offsetParent!==null;});}
+  function dateOf(card){return card?(card.getAttribute('data-ru')||'').slice(0,5):'';}
+  function stageNo(el){var m=(el.className||'').match(/\bs(\d)\b/);return m?m[1]:'';}
+  function state(el){
+    if(!el)return {};
+    if(el.matches('article.day'))return {d:dateOf(el)};
+    if(el.matches('.dayband')){var a=el.querySelector('a.db-n'),c=a&&document.getElementById(a.getAttribute('href').slice(1));
+      return c?{d:dateOf(c)}:{s:stageNo(el.closest('section.stage'))};}
+    if(el.matches('section.stage')||el.matches('.basegrp'))return {s:stageNo(el)};
+    return {};
+  }
+  function paint(st){
+    var c=cal();if(!c)return;
+    var key=H.getAttribute('data-plan')+'|'+(st.d||'')+'|'+(st.s||'');
+    if(key===last)return;last=key;
+    var cell=st.d?c.querySelector('.cal-day[data-date="'+st.d+'"]'):null;
+    var s=cell?cell.getAttribute('data-s'):(st.s||''),reached=false,i,x;
+    var cells=c.querySelectorAll('.cal-day'),cities=c.querySelectorAll('.cal-city');
+    for(i=0;i<cells.length;i++){x=cells[i];if(x===cell)reached=true;
+      x.classList.toggle('on',x===cell);
+      x.classList.toggle('past',!!cell&&!reached);
+      x.classList.toggle('in',!!s&&x.getAttribute('data-s')===s);
+      if(x===cell)x.setAttribute('aria-current','date');else x.removeAttribute('aria-current');}
+    for(i=0;i<cities.length;i++)cities[i].classList.toggle('on',!!s&&cities[i].getAttribute('data-s')===s);
+    var t=cell||c.querySelector('.cal-city.on');
+    if(t&&c.scrollWidth>c.clientWidth){var l=t.offsetLeft,w=t.offsetWidth;
+      if(l<c.scrollLeft+8||l+w>c.scrollLeft+c.clientWidth-8)c.scrollLeft=Math.max(0,l-(c.clientWidth-w)/2);}
+  }
+  function scan(){var top=rh(),line=top+(window.innerHeight-top)*0.3,best=null,i,r;
+    for(i=0;i<list.length;i++){r=list[i].getBoundingClientRect();if(r.top<=line)best=list[i];else break;}
+    paint(state(best));}
+  var tick=false;
+  function on(){if(tick)return;tick=true;setTimeout(function(){tick=false;scan();},90);}
+  window.addEventListener('scroll',on,{passive:true});
+  window.addEventListener('resize',function(){refresh();on();});
+  window.addEventListener('load',on);
+  [].forEach.call(document.querySelectorAll('.planswitch button'),function(b){
+    b.addEventListener('click',function(){setTimeout(function(){refresh();last='';scan();},0);});});
+  refresh();scan();
 })();
 </script>
 </body>
